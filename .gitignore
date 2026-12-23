@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Инструменты разработки
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Переменные окружения
+.env
+.env.*
+!.env.example
+
+# Локальные данные харнеса
+/.llmh/
+
+# Временные файлы и логи
+*.log
+*.tmp
+*.swp
+*~
