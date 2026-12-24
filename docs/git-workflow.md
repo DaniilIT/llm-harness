@@ -106,7 +106,7 @@ git push
 
 ```bash
 git status -sb
-git log -1 --oneline
+git --no-pager log -1 --oneline
 ```
 
 Убедись, что нет незакоммиченных изменений и дополнительных коммитов,
@@ -125,7 +125,7 @@ git pull --ff-only --prune
 Проверь последние коммиты:
 
 ```bash
-git log -5 --oneline
+git --no-pager log -5 --oneline
 ```
 
 Убедись, что коммит PR попал в main.
@@ -139,7 +139,7 @@ git branch -D docs/git-workflow
 Проверь оставшиеся ветки:
 
 ```bash
-git branch -vv
+git --no-pager branch -vv
 ```
 
 ### Почему используем -D вместо -d
