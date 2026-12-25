@@ -61,10 +61,10 @@ git restore --staged docs/git-workflow.md
 Создать коммит:
 
 ```bash
-git commit -m "docs: add Git workflow cheat sheet"
+git commit -m "docs: добавить шпаргалку по Git"
 ```
 
-Сообщения коммитов пишем на английском по Conventional Commits.
+Используем Conventional Commits. Тип пишем на английском, описание — на русском.
 Заголовок — до 72 символов.
 
 ## 3. Отправить ветку и открыть PR
@@ -91,7 +91,7 @@ git push
 4. Проверить изменения во вкладке Files changed.
 5. Провести ревью.
 6. Выполнить Squash and merge.
-7. Проверить итоговое сообщение коммита на английском языке.
+7. Проверить, что в итоговом сообщении коммита тип написан на английском, а описание — на русском.
 8. Подтвердить слияние.
 
 Если необходимо обновить рабочую ветку перед слиянием, перейти к разделу 5.
@@ -297,7 +297,7 @@ git status -sb
 git add docs/git-workflow.md
 git diff --cached --check
 git diff --cached
-git commit -m "docs: add Git workflow cheat sheet"
+git commit -m "docs: добавить шпаргалку по Git"
 ```
 
 ### Отправка ветки
