@@ -1,0 +1,22 @@
+default_permissions = "llmh"
+approval_policy = "on-request"
+allow_login_shell = false
+
+[permissions.llmh.filesystem]
+":root" = "read"
+":tmpdir" = "write"
+":slash_tmp" = "write"
+glob_scan_max_depth = 8
+
+[permissions.llmh.filesystem.":workspace_roots"]
+"." = "write"
+".git" = "read"
+".codex" = "read"
+".agents" = "read"
+".aws" = "read"
+# Запретить чтение и запись .env в корне и подкаталогах.
+".env" = "deny"
+"**/.env" = "deny"
+
+[permissions.llmh.network]
+enabled = false

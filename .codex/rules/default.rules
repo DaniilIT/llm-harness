@@ -1,0 +1,15 @@
+# Правила для команд вне песочницы. Учитываем команды Git без глобальных флагов и с --no-pager.
+prefix_rule(pattern = ["git", ["commit", "config"]], decision = "prompt")
+prefix_rule(pattern = ["git", "--no-pager", ["commit", "config"]], decision = "prompt")
+prefix_rule(pattern = ["git", ["reset", "clean", "push"]], decision = "forbidden")
+prefix_rule(pattern = ["git", "--no-pager", ["reset", "clean", "push"]], decision = "forbidden")
+
+# Разрешать просмотр состояния без необязательного обновления индекса.
+prefix_rule(pattern = ["git", "--no-optional-locks", "status"], decision = "allow")
+prefix_rule(pattern = ["git", "--no-pager", "--no-optional-locks", "status"], decision = "allow")
+prefix_rule(pattern = ["git", "--no-optional-locks", "--no-pager", "status"], decision = "allow")
+
+# Согласовывать изменение зависимостей и установку пакетов.
+prefix_rule(pattern = ["uv", ["add", "remove", "sync", "lock"]], decision = "prompt")
+prefix_rule(pattern = ["uv", "pip", ["install", "uninstall", "sync"]], decision = "prompt")
+prefix_rule(pattern = [["pip", "pip3"], ["install", "uninstall"]], decision = "prompt")
