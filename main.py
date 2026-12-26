@@ -17,7 +17,7 @@ def build_chat_request(content: str) -> dict[str, object]:
             {'role': 'user', 'content': content},
         ],
         'stream': False,
-        'think': False,
+        'think': True,
     }
 
 
