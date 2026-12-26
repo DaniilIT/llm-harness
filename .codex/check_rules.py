@@ -20,6 +20,7 @@ def decision(command: str) -> str | None:
 def main() -> None:
     cases = {
         "git --no-optional-locks --no-pager status": "allow",
+        "git --no-pager ls-remote origin refs/heads/main": "allow",
         "uv add pytest": "prompt",
         "uv pip install pytest": "prompt",
         "pip3 install pytest": "prompt",

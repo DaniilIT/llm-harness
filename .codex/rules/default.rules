@@ -9,6 +9,9 @@ prefix_rule(pattern = ["git", "--no-optional-locks", "status"], decision = "allo
 prefix_rule(pattern = ["git", "--no-pager", "--no-optional-locks", "status"], decision = "allow")
 prefix_rule(pattern = ["git", "--no-optional-locks", "--no-pager", "status"], decision = "allow")
 
+# Разрешать чтение ссылок удалённого репозитория при сверке с GitHub.
+prefix_rule(pattern = ["git", "--no-pager", "ls-remote"], decision = "allow")
+
 # Согласовывать изменение зависимостей и установку пакетов.
 prefix_rule(pattern = ["uv", ["add", "remove", "sync", "lock"]], decision = "prompt")
 prefix_rule(pattern = ["uv", "pip", ["install", "uninstall", "sync"]], decision = "prompt")
