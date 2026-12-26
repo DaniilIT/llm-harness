@@ -1,0 +1,8 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "Париж"
+  },
+  "done": true,
+  "done_reason": "stop"
+}
