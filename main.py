@@ -1,7 +1,6 @@
 import argparse
 import sys
 from json import JSONDecodeError
-from typing import Any
 
 import httpx
 
@@ -21,9 +20,20 @@ def build_chat_request(content: str) -> dict[str, object]:
     }
 
 
-def extract_message_content(data: dict[str, Any]) -> str:
+def extract_message_content(data: object) -> str:
     """Извлечь текст сообщения из ответа Ollama."""
-    return data['message']['content']
+    if not isinstance(data, dict):
+        raise TypeError('Ожидался JSON-объект в ответе Ollama')
+
+    message = data.get('message')
+    if not isinstance(message, dict):
+        raise TypeError('Поле message должно быть объектом')
+
+    content = message.get('content')
+    if not isinstance(content, str):
+        raise TypeError('Поле message.content должно быть строкой')
+
+    return content
 
 
 def extract_error_message(response: httpx.Response) -> str:
@@ -36,8 +46,10 @@ def extract_error_message(response: httpx.Response) -> str:
         except JSONDecodeError:
             return response.text
 
-        if isinstance(response_data, dict) and isinstance(response_data.get('error'), str):
-            return response_data['error']
+        if isinstance(response_data, dict):
+            error_message = response_data.get('error')
+            if isinstance(error_message, str):
+                return error_message
 
     return response.text
 
@@ -86,8 +98,19 @@ def main() -> None:
         )
         sys.exit(1)
 
-    data = response.json()
-    print(extract_message_content(data))
+    try:
+        data = response.json()
+    except JSONDecodeError, UnicodeDecodeError:
+        print('Не удалось разобрать JSON в ответе Ollama.', file=sys.stderr)
+        sys.exit(1)
+
+    try:
+        answer = extract_message_content(data)
+    except TypeError as exc:
+        print(f'Неверная структура ответа Ollama: {exc}', file=sys.stderr)
+        sys.exit(1)
+
+    print(answer)
 
 
 if __name__ == '__main__':
