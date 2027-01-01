@@ -5,3 +5,17 @@ requires-python = ">=3.15"
 dependencies = [
     "httpx>=0.29.0",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["E501"]
+
+[tool.ruff.format]
+quote-style = "single"

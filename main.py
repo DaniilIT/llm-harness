@@ -36,10 +36,7 @@ def extract_error_message(response: httpx.Response) -> str:
         except JSONDecodeError:
             return response.text
 
-        if (
-            isinstance(response_data, dict)
-            and isinstance(response_data.get('error'), str)
-        ):
+        if isinstance(response_data, dict) and isinstance(response_data.get('error'), str):
             return response_data['error']
 
     return response.text
@@ -83,7 +80,7 @@ def main() -> None:
         response.raise_for_status()
     except httpx.HTTPStatusError as exc:
         print(
-            f"Ошибка HTTP ({exc.response.status_code}):",
+            f'Ошибка HTTP ({exc.response.status_code}):',
             extract_error_message(response),
             file=sys.stderr,
         )
