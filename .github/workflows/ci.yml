@@ -14,10 +14,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Получить исходный код
+      - &checkout
+        name: Получить исходный код
         uses: actions/checkout@v7
 
-      - name: Установить uv
+      - &setup-uv
+        name: Установить uv
         uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
@@ -33,13 +35,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Получить исходный код
-        uses: actions/checkout@v7
-
-      - name: Установить uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
+      - *checkout
+      - *setup-uv
 
       - name: Проверить типы
         run: uv run --locked mypy
@@ -50,13 +47,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Получить исходный код
-        uses: actions/checkout@v7
-
-      - name: Установить uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
+      - *checkout
+      - *setup-uv
 
       - name: Запустить модульные тесты
         run: uv run --locked python -m pytest
