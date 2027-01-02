@@ -55,7 +55,7 @@ jobs:
 
       - name: Проверить покрытие кода
         if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
-        run: uv run --locked coverage report
+        run: uv run --locked coverage report --fail-under=100
 
       - name: Сформировать HTML-отчёт
         if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
