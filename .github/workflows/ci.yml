@@ -51,4 +51,20 @@ jobs:
       - *setup-uv
 
       - name: Запустить модульные тесты
-        run: uv run --locked python -m pytest
+        run: uv run --locked coverage run -m pytest
+
+      - name: Проверить покрытие кода
+        if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
+        run: uv run --locked coverage report
+
+      - name: Сформировать HTML-отчёт
+        if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
+        run: uv run --locked coverage html --fail-under=0
+
+      - name: Сохранить HTML-отчёт
+        if: ${{ !cancelled() && hashFiles('htmlcov/index.html') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: htmlcov/
+          retention-days: 7
