@@ -8,7 +8,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "coverage>=7.18.1",
     "mypy>=2.5.0",
+    "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
 
@@ -24,3 +26,11 @@ quote-style = "single"
 [tool.mypy]
 strict = true
 files = ["."]
+
+[tool.coverage.run]
+branch = true
+source = ["main"]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
