@@ -1,6 +1,10 @@
 name: CI
 
 on:
+  push:
+    branches:
+      - main
+
   pull_request:
     branches:
       - main
@@ -51,10 +55,11 @@ jobs:
       - *setup-uv
 
       - name: Запустить модульные тесты
+        id: tests
         run: uv run --locked coverage run -m pytest
 
       - name: Проверить покрытие кода
-        if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
+        if: ${{ !cancelled() && (steps.tests.outcome == 'success' || hashFiles('.coverage') != '') }}
         run: |
           echo "## Покрытие кода" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
