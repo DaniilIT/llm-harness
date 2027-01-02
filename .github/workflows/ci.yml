@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ruff:
+    name: Ruff
+    runs-on: ubuntu-latest
+
+    steps:
+      - &checkout
+        name: Получить исходный код
+        uses: actions/checkout@v7
+
+      - &setup-uv
+        name: Установить uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Проверить код
+        run: uv run --locked ruff check
+
+      - name: Проверить форматирование
+        run: uv run --locked ruff format --check
+
+  mypy:
+    name: mypy
+    runs-on: ubuntu-latest
+
+    steps:
+      - *checkout
+      - *setup-uv
+
+      - name: Проверить типы
+        run: uv run --locked mypy
+
+  pytest:
+    name: pytest
+    needs: [ruff, mypy]
+    runs-on: ubuntu-latest
+
+    steps:
+      - *checkout
+      - *setup-uv
+
+      - name: Запустить модульные тесты
+        id: tests
+        run: uv run --locked coverage run -m pytest
+
+      - name: Проверить покрытие кода
+        if: ${{ !cancelled() && (steps.tests.outcome == 'success' || hashFiles('.coverage') != '') }}
+        run: |
+          echo "## Покрытие кода" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          uv run --locked coverage report --format=markdown --fail-under=0 >> "$GITHUB_STEP_SUMMARY"
+          uv run --locked coverage report
+
+      - name: Сформировать HTML-отчёт
+        if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
+        run: uv run --locked coverage html --fail-under=0
+
+      - name: Сохранить HTML-отчёт
+        if: ${{ !cancelled() && hashFiles('htmlcov/index.html') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: htmlcov/
+          retention-days: 7
