@@ -55,7 +55,11 @@ jobs:
 
       - name: Проверить покрытие кода
         if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
-        run: uv run --locked coverage report
+        shell: bash
+        run: |
+          echo "## Покрытие кода" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          uv run --locked coverage report --format=markdown | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Сформировать HTML-отчёт
         if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
